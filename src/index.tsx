@@ -1,1 +1,7 @@
-export { multiply } from './multiply';
+export { DecimalInput, formatDigits } from './DecimalInput';
+export type {
+  DecimalInputFormat,
+  DecimalInputProps,
+  DecimalInputRef,
+  DecimalInputValue,
+} from './DecimalInput';

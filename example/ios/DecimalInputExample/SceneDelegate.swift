@@ -48,7 +48,9 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
 
   override func bundleURL() -> URL? {
     #if DEBUG
-    RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+    // Port 8099 to avoid clashing with other Metro servers on the default 8081.
+    RCTBundleURLProvider.sharedSettings().jsLocation = "localhost:8099"
+    return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
     #else
     Bundle.main.url(forResource: "main", withExtension: "jsbundle")
     #endif
