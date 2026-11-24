@@ -2,12 +2,12 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-decimal-input": ["./src/index"]
+      "react-native-smooth-decimal": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "customConditions": [
-      "react-native-decimal-input-source",
+      "react-native-smooth-decimal-source",
       "react-native-strict-api"
     ],
     "esModuleInterop": true,

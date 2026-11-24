@@ -14,7 +14,7 @@ import {
   type DecimalInputFormat,
   type DecimalInputRef,
   type DecimalInputValue,
-} from 'react-native-decimal-input';
+} from 'react-native-smooth-decimal';
 
 interface DemoProps {
   title: string;

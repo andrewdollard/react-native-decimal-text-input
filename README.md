@@ -1,4 +1,4 @@
-# react-native-decimal-input
+# react-native-smooth-decimal
 
 A native numeric-pad input for entering decimal (e.g. currency) values without typing the decimal separator:
 
@@ -13,7 +13,7 @@ Digit tracking and formatting happen **natively inside the platform text field**
 ## Installation
 
 ```sh
-npm install react-native-decimal-input
+npm install react-native-smooth-decimal
 ```
 
 Requires the New Architecture (React Native 0.76+).
@@ -22,7 +22,7 @@ Requires the New Architecture (React Native 0.76+).
 
 ```jsx
 import { useState } from 'react';
-import { DecimalInput } from 'react-native-decimal-input';
+import { DecimalInput } from 'react-native-smooth-decimal';
 
 function PriceField() {
   const [amount, setAmount] = useState({ digits: '', value: 0 });
@@ -111,7 +111,7 @@ ref.current?.simulateDeleteBackward();
 Formats a raw digit string outside of the input, via the TurboModule:
 
 ```js
-import { formatDigits } from 'react-native-decimal-input';
+import { formatDigits } from 'react-native-smooth-decimal';
 
 formatDigits('1234567');                       // "12,345.67"
 formatDigits('123', { prefix: '$ ' });         // "$ 1.23"

@@ -13,7 +13,7 @@ const root = path.resolve(__dirname, '..');
 const config = withMetroConfig(getDefaultConfig(__dirname), {
   root,
   dirname: __dirname,
-  conditions: ['react-native-decimal-input-source'],
+  conditions: ['react-native-smooth-decimal-source'],
 });
 
 module.exports = config;
