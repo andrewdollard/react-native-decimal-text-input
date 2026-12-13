@@ -1,12 +1,12 @@
 {
-  "name": "react-native-smooth-decimal",
+  "name": "react-native-decimal-text-input",
   "version": "0.1.0",
   "description": "Native numeric text input for entering currency/decimal values without typing the decimal separator",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
     ".": {
-      "react-native-smooth-decimal-source": "./src/index.tsx",
+      "react-native-decimal-text-input-source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
@@ -32,7 +32,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "example": "yarn workspace react-native-smooth-decimal-example",
+    "example": "yarn workspace react-native-decimal-text-input-example",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
     "prepare": "bob build",
     "typecheck": "tsc",
@@ -46,14 +46,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/andrewdollard/react-native-smooth-decimal.git"
+    "url": "git+https://github.com/andrewdollard/react-native-decimal-text-input.git"
   },
   "author": "Andrew Dollard <andrewdollard@gmail.com> (https://github.com/andrewdollard)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/andrewdollard/react-native-smooth-decimal/issues"
+    "url": "https://github.com/andrewdollard/react-native-decimal-text-input/issues"
   },
-  "homepage": "https://github.com/andrewdollard/react-native-smooth-decimal#readme",
+  "homepage": "https://github.com/andrewdollard/react-native-decimal-text-input#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
