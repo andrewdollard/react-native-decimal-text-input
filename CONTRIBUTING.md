@@ -79,6 +79,29 @@ The `package.json` file contains various scripts for common tasks:
 - `yarn example start`: start the Metro server for the example app.
 - `yarn example android`: run the example app on Android.
 - `yarn example ios`: run the example app on iOS.
+- `yarn publish:local`: publish the package to the local Verdaccio registry at `http://localhost:4873`.
+
+### Local registry
+
+Use a local [Verdaccio](https://verdaccio.org/) registry to test the packaged build in another app before a public npm release.
+
+Verdaccio, its config, and its storage live in `"$TMPDIR/opencode/verdaccio"`. Start the server with:
+
+```sh
+cd "$TMPDIR/opencode/verdaccio" && ./node_modules/.bin/verdaccio --config ./config.yaml
+```
+
+Then run `yarn publish:local` in the root directory. To install the package in another app, point that app at the registry:
+
+```sh
+npm install react-native-decimal-text-input --registry http://localhost:4873
+```
+
+Verdaccio proxies all other packages to npmjs, so other dependencies install as usual. To republish the same version, unpublish it first:
+
+```sh
+npm unpublish --force --userconfig "$TMPDIR/opencode/verdaccio/npmrc"
+```
 
 ### Sending a pull request
 

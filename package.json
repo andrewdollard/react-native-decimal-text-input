@@ -37,6 +37,7 @@
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "publish:local": "./scripts/publish-local.sh",
     "test": "jest"
   },
   "keywords": [
