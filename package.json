@@ -1,6 +1,6 @@
 {
   "name": "react-native-decimal-text-input",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native numeric text input for entering currency/decimal values without typing the decimal separator",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
