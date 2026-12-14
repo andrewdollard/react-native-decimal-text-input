@@ -7,8 +7,11 @@ import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
 import android.util.TypedValue
+import android.view.ActionMode
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.Menu
+import android.view.MenuItem
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.widget.AppCompatEditText
@@ -58,6 +61,19 @@ class DecimalInputView(context: Context) : AppCompatEditText(context) {
     background = null
     setPadding(0, 0, 0, 0)
     applyFontSize()
+
+    // The caret is pinned to the end, so a selection can never exist.
+    // Remove "Select All" from the floating selection menu.
+    customSelectionActionModeCallback = object : ActionMode.Callback {
+      override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+        menu.removeItem(android.R.id.selectAll)
+        return true
+      }
+
+      override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean = false
+      override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean = false
+      override fun onDestroyActionMode(mode: ActionMode) = Unit
+    }
 
     addTextChangedListener(object : TextWatcher {
       override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit

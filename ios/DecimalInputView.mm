@@ -97,6 +97,22 @@ static UIReturnKeyType DIUIReturnKeyTypeFromString(NSString *type)
   return value ? (UIReturnKeyType)value.integerValue : UIReturnKeyDefault;
 }
 
+// The caret is pinned to the end, so a selection can never exist. Hide
+// "Select"/"Select All" from the edit menu; the system filters the menu
+// through canPerformAction on both the old and new (iOS 16+) menus.
+@interface DecimalInputTextField : UITextField
+@end
+
+@implementation DecimalInputTextField
+- (BOOL)canPerformAction:(SEL)action withSender:(id)sender
+{
+  if (action == @selector(select:) || action == @selector(selectAll:)) {
+    return NO;
+  }
+  return [super canPerformAction:action withSender:sender];
+}
+@end
+
 @interface DecimalInputView () <UITextFieldDelegate, RCTDecimalInputViewViewProtocol>
 @end
 
@@ -146,7 +162,7 @@ static UIReturnKeyType DIUIReturnKeyTypeFromString(NSString *type)
     _allowFontScaling = YES;
     _maxFontSizeMultiplier = 0;
 
-    _textField = [[UITextField alloc] init];
+    _textField = [[DecimalInputTextField alloc] init];
     _textField.delegate = self;
     _textField.keyboardType = UIKeyboardTypeNumberPad;
     [self applyFont];
